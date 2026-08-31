@@ -21,6 +21,7 @@
     --pink:#ec4899;
     --orange:#f97316;
     --teal:#0d9488;
+    --sky:#0ea5e9;
   }
 
   *{box-sizing:border-box;}
@@ -28,7 +29,7 @@
   body{
     font-family:'Noto Sans Tamil', Arial, sans-serif;
     margin:0;
-    padding:18px 12px 40px;
+    padding:12px 8px 20px;
     min-height:100vh;
     background:
       radial-gradient(circle at 20% 20%, rgba(255,255,255,0.10) 0 2px, transparent 2px),
@@ -42,10 +43,10 @@
     text-align:center;
     font-family:'Baloo 2', sans-serif;
     font-weight:800;
-    font-size:clamp(1.3rem, 4vw, 1.9rem);
+    font-size:clamp(1.15rem, 3.6vw, 1.6rem);
     color:#fffdf6;
     text-shadow: 2px 3px 0 rgba(0,0,0,0.25);
-    margin: 4px 0 18px;
+    margin: 2px 0 12px;
     letter-spacing:0.5px;
   }
 
@@ -53,7 +54,7 @@
     max-width:900px;
     margin:0 auto;
     background:var(--paper);
-    padding:26px 22px 22px;
+    padding:16px 14px 12px;
     border-radius:14px;
     position:relative;
     box-shadow: 0 18px 40px rgba(0,0,0,0.28), 0 2px 0 rgba(255,255,255,0.4) inset;
@@ -62,9 +63,9 @@
   /* pushpins pinning the notice to the corkboard — the signature touch */
   .pin{
     position:absolute;
-    width:22px; height:22px;
+    width:20px; height:20px;
     border-radius:50%;
-    top:-11px;
+    top:-10px;
     box-shadow: 0 3px 5px rgba(0,0,0,0.35);
     background: radial-gradient(circle at 32% 30%, #fff 0%, var(--pin-color,#e63946) 40%, #7f1d1d 100%);
     z-index:3;
@@ -72,19 +73,19 @@
   .pin::after{
     content:"";
     position:absolute; left:50%; top:100%;
-    width:2px; height:8px; background:rgba(0,0,0,0.25);
+    width:2px; height:7px; background:rgba(0,0,0,0.25);
     transform:translateX(-50%);
   }
-  .pin-l{ left:22px; --pin-color:#e63946; }
-  .pin-r{ right:22px; --pin-color:#2563eb; }
+  .pin-l{ left:18px; --pin-color:#e63946; }
+  .pin-r{ right:18px; --pin-color:#2563eb; }
 
   /* washi tape banner holding the h2 title */
   .tape{
     position:absolute;
-    top:-16px; left:50%;
+    top:-14px; left:50%;
     transform:translateX(-50%) rotate(-1.5deg);
     background: repeating-linear-gradient(45deg, #ffe28a, #ffe28a 10px, #ffd35c 10px, #ffd35c 20px);
-    padding:8px 26px;
+    padding:6px 22px;
     border-radius:3px;
     box-shadow:0 3px 6px rgba(0,0,0,0.25);
     z-index:4;
@@ -95,7 +96,7 @@
     text-align:center;
     font-family:'Baloo 2', sans-serif;
     font-weight:700;
-    font-size:1.15rem;
+    font-size:1rem;
     color:#3b2205;
     margin:0;
     white-space:nowrap;
@@ -104,25 +105,25 @@
   .cut-line{
     border:none;
     border-top:2px dashed #cbd5e1;
-    margin: 22px 0 16px;
+    margin: 16px 0 12px;
   }
 
   label.field-label{
     font-family:'Baloo 2', sans-serif;
     font-weight:600;
-    font-size:13px;
+    font-size:12px;
     color:var(--board-green);
     display:block;
-    margin: 2px 0 4px 2px;
+    margin: 2px 0 3px 2px;
   }
 
   input, textarea {
     width: 100%;
-    padding: 12px 14px;
-    font-size: 15px;
-    border-radius: 10px;
-    border: 2.5px solid #cbd5e1;
-    margin-bottom: 12px;
+    padding: 8px 10px;
+    font-size: 14px;
+    border-radius: 9px;
+    border: 2px solid #cbd5e1;
+    margin-bottom: 9px;
     font-family: 'Noto Sans Tamil';
     background:#fbfaf5;
     color: var(--ink);
@@ -137,32 +138,33 @@
   #schoolName{ border-color:#93c5fd; }
   #hmName{ border-color:#86efac; }
   #noticeDate{ border-color:#fdba74; }
+  #noticeCategory{ border-color:#fca5a5; margin-bottom:9px; }
 
-  textarea { height: 160px; resize:vertical; }
+  textarea { height: 130px; resize:vertical; }
 
   .toolbar {
     display: flex;
     flex-wrap: wrap;
-    gap: 8px;
-    padding: 12px;
+    gap: 6px;
+    padding: 8px;
     background: linear-gradient(135deg,#eef2ff,#fdf4ff);
     border: 2px dashed #d8d3f5;
-    border-radius: 12px;
-    margin-bottom: 14px;
+    border-radius: 10px;
+    margin-bottom: 10px;
     justify-content: center;
   }
   .toolbar button {
-    padding: 9px 13px;
+    padding: 7px 10px;
     border: none;
     border-radius: 999px;
     font-weight: 700;
     font-family:'Baloo 2', sans-serif;
     cursor: pointer;
-    min-width: 42px;
+    min-width: 36px;
     color:#fff;
     box-shadow: 0 3px 0 rgba(0,0,0,0.18);
     transition: transform .12s, box-shadow .12s;
-    font-size:14px;
+    font-size:13px;
   }
   .toolbar button:hover{ transform: translateY(-2px); }
   .toolbar button:active{ transform: translateY(1px); box-shadow:0 1px 0 rgba(0,0,0,0.18); }
@@ -182,32 +184,32 @@
 
   .controls {
     display: grid;
-    grid-template-columns: repeat(5, 1fr);
-    gap: 12px;
-    margin-bottom: 16px;
+    grid-template-columns: repeat(auto-fit, minmax(125px, 1fr));
+    gap: 8px;
+    margin-bottom: 10px;
   }
   .control-group{
     background:#f8fafc;
     border:2px solid #e2e8f0;
-    border-radius:10px;
-    padding:8px 10px 10px;
+    border-radius:9px;
+    padding:6px 8px 8px;
   }
-  .control-group label { font-family:'Baloo 2', sans-serif; font-weight: 700; font-size: 12px; display: block; margin-bottom: 6px; color:var(--board-green); }
+  .control-group label { font-family:'Baloo 2', sans-serif; font-weight: 700; font-size: 11px; display: block; margin-bottom: 4px; color:var(--board-green); }
   select, input[type="range"], input[type="date"], input[type="color"] {
-    width: 100%; padding: 6px; border-radius: 8px; border: 2px solid #cbd5e1; height: 40px; background:#fff;
+    width: 100%; padding: 4px; border-radius: 7px; border: 2px solid #cbd5e1; height: 34px; background:#fff;
   }
   input[type="range"]{ accent-color: var(--purple); padding:0 4px; }
   input[type="color"]{ padding:3px; cursor:pointer; }
 
-  .action-row{ text-align:center; margin-top:4px; }
+  .action-row{ text-align:center; margin-top:2px; }
   button.big-btn {
-    padding: 13px 26px;
-    margin: 8px 6px;
+    padding: 10px 18px;
+    margin: 5px 4px;
     border-radius: 999px;
     border: none;
     font-weight: 800;
     font-family:'Baloo 2', sans-serif;
-    font-size:15px;
+    font-size:14px;
     cursor: pointer;
     color:#fff;
     box-shadow: 0 4px 0 rgba(0,0,0,0.2);
@@ -215,14 +217,16 @@
   }
   button.big-btn:hover{ transform: translateY(-2px); }
   button.big-btn:active{ transform: translateY(2px); box-shadow:0 1px 0 rgba(0,0,0,0.2); }
+  button.big-btn:disabled{ opacity:0.45; cursor:not-allowed; transform:none; box-shadow: 0 4px 0 rgba(0,0,0,0.12); }
 
   .btn-down { background: linear-gradient(135deg,#22c55e,#16a34a); }
   .btn-undo { background: linear-gradient(135deg,#fbbf24,#f59e0b); color:#3b2205; }
+  .btn-redo { background: linear-gradient(135deg,#38bdf8,#0284c7); }
 
   .canvas-frame{
-    margin-top:18px;
-    padding:12px;
-    border-radius:14px;
+    margin-top:12px;
+    padding:8px;
+    border-radius:12px;
     background: linear-gradient(135deg,#0f4d3a,#0a3527);
     box-shadow: 0 10px 22px rgba(0,0,0,0.28);
   }
@@ -231,29 +235,26 @@
     border-radius: 8px;
     width: 100%;
     height:auto;
-    border: 4px solid #fffdf6;
+    border: 3px solid #fffdf6;
     background: white;
     box-shadow: 0 2px 10px rgba(0,0,0,0.25) inset;
   }
 
   /* ---------- responsive ---------- */
-  @media (max-width: 860px){
-    .controls{ grid-template-columns: repeat(3, 1fr); }
-  }
   @media (max-width: 620px){
-    body{ padding:14px 8px 30px; }
-    .container{ padding:22px 14px 16px; }
+    body{ padding:8px 6px 16px; }
+    .container{ padding:12px 10px 10px; }
     .controls{ grid-template-columns: repeat(2, 1fr); }
-    .toolbar button{ flex:1 1 27%; font-size:13px; padding:8px 8px; }
-    h2.board-title{ font-size:1rem; }
-    button.big-btn{ padding:11px 18px; font-size:14px; width:100%; margin:6px 0; }
+    .toolbar button{ flex:1 1 27%; font-size:12px; padding:6px 6px; }
+    h2.board-title{ font-size:0.9rem; }
+    button.big-btn{ padding:9px 14px; font-size:13px; width:100%; margin:4px 0; }
     .action-row{ display:flex; flex-direction:column; }
   }
   @media (max-width: 420px){
     .controls{ grid-template-columns: 1fr 1fr; }
-    .tape{ padding:6px 16px; }
-    .pin{ width:18px; height:18px; top:-9px; }
-    .pin-l{ left:12px; } .pin-r{ right:12px; }
+    .tape{ padding:5px 14px; }
+    .pin{ width:16px; height:16px; top:-8px; }
+    .pin-l{ left:10px; } .pin-r{ right:10px; }
   }
 </style>
 </head>
@@ -274,16 +275,27 @@
   <label class="field-label" for="noticeDate">நாள்</label>
   <input type="date" id="noticeDate">
 
+  <label class="field-label" for="noticeCategory">அறிவிப்பு வகை / Notice Category</label>
+  <select id="noticeCategory">
+    <option value="அறிவிப்புகள் / Announcements">1. அறிவிப்புகள் / Announcements</option>
+    <option value="இன்றைய சிந்தனை / Today's Thought">2. இன்றைய சிந்தனை / Today's Thought</option>
+    <option value="வாழ்த்துக்கள் / Wishes &amp; Greetings">3. வாழ்த்துக்கள் / Wishes &amp; Greetings</option>
+    <option value="நிகழ்ச்சிகள் மற்றும் விழாக்கள் / Events &amp; Functions">4. நிகழ்ச்சிகள் மற்றும் விழாக்கள் / Events &amp; Functions</option>
+    <option value="சாதனைகள் / Achievements">5. சாதனைகள் / Achievements</option>
+    <option value="அவசர அறிவிப்பு / Emergency Alert">6. அவசர அறிவிப்பு / Emergency Alert</option>
+  </select>
+
   <hr class="cut-line">
 
   <div class="toolbar">
     <button id="btnBold" type="button" onclick="toggle('bold')">B</button>
     <button id="btnItalic" type="button" onclick="toggle('italic')">I</button>
-    <button id="btnUnderline" type="button" onclick="toggle('underline')">U</button>
+    <button id="btnUnderline" type="button" onclick="markUnderline()">U</button>
     <button class="tb-highlight" type="button" onclick="markImportant()">🖍️ Highlight</button>
     <button class="tb-align" id="btnAlignLeft" type="button" onclick="setAlign('left')">⬅️</button>
     <button class="tb-align" id="btnAlignCenter" type="button" onclick="setAlign('center')">↔️</button>
     <button class="tb-align" id="btnAlignRight" type="button" onclick="setAlign('right')">➡️</button>
+    <button class="tb-align" id="btnAlignJustify" type="button" onclick="setAlign('justify')" title="Justify">☰</button>
     <button class="tb-size" type="button" onclick="changeSize(2)">A+</button>
     <button class="tb-size" type="button" onclick="changeSize(-2)">A-</button>
   </div>
@@ -297,8 +309,16 @@
       <input type="range" id="fontSize" min="24" max="60" value="40">
     </div>
     <div class="control-group">
-      <label>↕️ Gap: <span id="gapVal">120</span>px</label>
-      <input type="range" id="gap" min="50" max="250" value="120">
+      <label>↕️ Gap: <span id="gapVal">60</span>px</label>
+      <input type="range" id="gap" min="20" max="150" value="60">
+    </div>
+    <div class="control-group">
+      <label>📏 Line Spacing: <span id="lineSpacingVal">1.2</span>x</label>
+      <input type="range" id="lineSpacing" min="1" max="2.2" step="0.1" value="1.2">
+    </div>
+    <div class="control-group">
+      <label>¶ Paragraph Spacing: <span id="paraSpacingVal">20</span>px</label>
+      <input type="range" id="paraSpacing" min="0" max="80" step="5" value="20">
     </div>
     <div class="control-group">
       <label>🎨 Box Color</label>
@@ -337,7 +357,8 @@
   </div>
 
   <div class="action-row">
-    <button class="big-btn btn-undo" type="button" onclick="undoText()">↩️ Undo</button>
+    <button class="big-btn btn-undo" id="btnUndo" type="button" onclick="undoText()">↩️ Undo</button>
+    <button class="big-btn btn-redo" id="btnRedo" type="button" onclick="redoText()">↪️ Redo</button>
     <button class="big-btn btn-down" type="button" onclick="downloadImage()">⬇️ Download PNG</button>
   </div>
 
@@ -349,22 +370,131 @@
 <script>
 const canvas = document.getElementById('canvas');
 const ctx = canvas.getContext('2d');
-let settings = { bold: false, italic: false, underline: false, align: 'center', fontSize: 40 };
-let history = [""]; let historyIndex = 0;
+let settings = { bold: false, italic: false, align: 'center', fontSize: 40, lineSpacing: 1.2, paraSpacing: 20 };
 
 document.getElementById('noticeDate').valueAsDate = new Date();
+
+function fontString(){
+  return (settings.italic?'italic ':'') + (settings.bold?'bold ':'') + settings.fontSize + "px 'Noto Sans Tamil'";
+}
+
+/* =========================================================
+   UNDO / REDO — whole-state history
+   Every user action (typing, toggling bold/italic, underline/highlight,
+   changing alignment, font size, spacing, colors, theme,
+   border, category, names, date, highlight) is captured as
+   one snapshot of the *entire* form state, so Undo/Redo walks
+   back through every action in the order it happened — not
+   just text edits.
+   ========================================================= */
+function getState(){
+  return {
+    schoolName: document.getElementById('schoolName').value,
+    hmName: document.getElementById('hmName').value,
+    noticeDate: document.getElementById('noticeDate').value,
+    noticeCategory: document.getElementById('noticeCategory').value,
+    textInput: document.getElementById('textInput').value,
+    fontSize: settings.fontSize,
+    gap: document.getElementById('gap').value,
+    lineSpacing: settings.lineSpacing,
+    paraSpacing: settings.paraSpacing,
+    boxColor: document.getElementById('boxColor').value,
+    bgTheme: document.getElementById('bgTheme').value,
+    borderStyle: document.getElementById('borderStyle').value,
+    bold: settings.bold,
+    italic: settings.italic,
+    align: settings.align
+  };
+}
+
+function applyState(s){
+  document.getElementById('schoolName').value = s.schoolName;
+  document.getElementById('hmName').value = s.hmName;
+  document.getElementById('noticeDate').value = s.noticeDate;
+  document.getElementById('noticeCategory').value = s.noticeCategory;
+  document.getElementById('textInput').value = s.textInput;
+
+  settings.fontSize = s.fontSize;
+  document.getElementById('fontSize').value = s.fontSize;
+  document.getElementById('sizeVal').innerText = s.fontSize;
+
+  document.getElementById('gap').value = s.gap;
+  document.getElementById('gapVal').innerText = s.gap;
+
+  settings.lineSpacing = s.lineSpacing;
+  document.getElementById('lineSpacing').value = s.lineSpacing;
+  document.getElementById('lineSpacingVal').innerText = Number(s.lineSpacing).toFixed(1);
+
+  settings.paraSpacing = s.paraSpacing;
+  document.getElementById('paraSpacing').value = s.paraSpacing;
+  document.getElementById('paraSpacingVal').innerText = s.paraSpacing;
+
+  document.getElementById('boxColor').value = s.boxColor;
+  document.getElementById('bgTheme').value = s.bgTheme;
+  document.getElementById('borderStyle').value = s.borderStyle;
+
+  settings.bold = s.bold;
+  settings.italic = s.italic;
+  settings.align = s.align;
+
+  document.getElementById('btnBold').classList.toggle('active', s.bold);
+  document.getElementById('btnItalic').classList.toggle('active', s.italic);
+  ['Left','Center','Right','Justify'].forEach(name=>{
+    document.getElementById('btnAlign'+name).classList.toggle('active', name.toLowerCase()===s.align);
+  });
+
+  generateImage();
+  updateHistoryButtons();
+}
+
+let history = [];
+let historyIndex = 0;
+
+// Called after ANY action that should be undoable. Skips saving if
+// nothing actually changed since the last snapshot.
+function saveHistory(){
+  const current = getState();
+  const currentStr = JSON.stringify(current);
+  if(JSON.stringify(history[historyIndex]) !== currentStr){
+    history = history.slice(0, historyIndex + 1);
+    history.push(current);
+    historyIndex++;
+  }
+  updateHistoryButtons();
+}
+
+function undoText(){
+  if(historyIndex > 0){
+    historyIndex--;
+    applyState(history[historyIndex]);
+  }
+}
+
+function redoText(){
+  if(historyIndex < history.length - 1){
+    historyIndex++;
+    applyState(history[historyIndex]);
+  }
+}
+
+function updateHistoryButtons(){
+  document.getElementById('btnUndo').disabled = historyIndex <= 0;
+  document.getElementById('btnRedo').disabled = historyIndex >= history.length - 1;
+}
 
 function toggle(type){
   settings[type] =!settings[type];
   document.getElementById('btn'+type.charAt(0).toUpperCase()+type.slice(1)).classList.toggle('active');
   generateImage();
+  saveHistory();
 }
 function setAlign(a){
   settings.align = a;
-  ['Left','Center','Right'].forEach(name=>{
+  ['Left','Center','Right','Justify'].forEach(name=>{
     document.getElementById('btnAlign'+name).classList.toggle('active', name.toLowerCase()===a);
   });
   generateImage();
+  saveHistory();
 }
 function changeSize(n){
   settings.fontSize += n;
@@ -373,44 +503,65 @@ function changeSize(n){
   document.getElementById('fontSize').value = settings.fontSize;
   document.getElementById('sizeVal').innerText = settings.fontSize;
   generateImage();
+  saveHistory();
 }
 
+// Sliders/color: live-preview on every 'input' tick while dragging, but
+// only commit a single history snapshot on 'change' (when the user
+// releases/finalizes the value) so dragging doesn't flood undo with one
+// step per pixel.
 document.getElementById('fontSize').oninput = e => {
   settings.fontSize = parseInt(e.target.value);
   document.getElementById('sizeVal').innerText = settings.fontSize;
   generateImage();
 }
+document.getElementById('fontSize').addEventListener('change', saveHistory);
+
 document.getElementById('gap').oninput = e => {
   document.getElementById('gapVal').innerText = e.target.value;
   generateImage();
 }
+document.getElementById('gap').addEventListener('change', saveHistory);
+
+document.getElementById('lineSpacing').oninput = e => {
+  settings.lineSpacing = parseFloat(e.target.value);
+  document.getElementById('lineSpacingVal').innerText = settings.lineSpacing.toFixed(1);
+  generateImage();
+}
+document.getElementById('lineSpacing').addEventListener('change', saveHistory);
+
+document.getElementById('paraSpacing').oninput = e => {
+  settings.paraSpacing = parseInt(e.target.value);
+  document.getElementById('paraSpacingVal').innerText = settings.paraSpacing;
+  generateImage();
+}
+document.getElementById('paraSpacing').addEventListener('change', saveHistory);
+
+document.getElementById('boxColor').addEventListener('input', generateImage);
+document.getElementById('boxColor').addEventListener('change', saveHistory);
 
 function markImportant(){
-  saveHistory();
   const textarea = document.getElementById('textInput');
   const s = textarea.selectionStart, e = textarea.selectionEnd;
   const sel = textarea.value.substring(s,e);
   if(sel){
     textarea.value = textarea.value.substring(0,s) + "[[ " + sel + " ]]" + textarea.value.substring(e);
+    generateImage();
     saveHistory();
-    generateImage();
   }
 }
 
-function saveHistory(){
-  const current = document.getElementById('textInput').value;
-  if(history[historyIndex]!== current){
-    history = history.slice(0, historyIndex + 1);
-    history.push(current);
-    historyIndex++;
-  }
-}
-
-function undoText(){
-  if(historyIndex > 0){
-    historyIndex--;
-    document.getElementById('textInput').value = history[historyIndex];
+// MS Word style underline: applies ONLY to the text currently selected
+// in the textarea, by wrapping it with "(( ... ))" markers (parsed in
+// parseMarkers / drawTextLines). If nothing is selected, does nothing.
+function markUnderline(){
+  const textarea = document.getElementById('textInput');
+  const s = textarea.selectionStart, e = textarea.selectionEnd;
+  const sel = textarea.value.substring(s,e);
+  if(sel){
+    textarea.value = textarea.value.substring(0,s) + "(( " + sel + " ))" + textarea.value.substring(e);
     generateImage();
+    saveHistory();
   }
 }
 
@@ -421,6 +572,7 @@ function generateImage() {
   const hm = document.getElementById('hmName').value;
   const text = document.getElementById('textInput').value;
   const date = document.getElementById('noticeDate').value;
+  const category = document.getElementById('noticeCategory').value;
   const gap = parseInt(document.getElementById('gap').value);
   const theme = document.getElementById('bgTheme').value;
   const border = document.getElementById('borderStyle').value;
@@ -445,18 +597,43 @@ function generateImage() {
     ctx.font = `900 40px "Noto Sans Tamil"`;
     ctx.textAlign = 'center';
     y = wrapText(ctx, school.toUpperCase(), canvas.width/2, y, 950, 48);
-    y += 40 + gap;
+    y += 30 + gap;
   }
 
+  // Notice category / type — always rendered on a SINGLE line, at a
+  // compact size (max 24px, matching mobile-friendly UI) so it never
+  // dominates the notice. Long bilingual category labels still shrink
+  // further if needed so they never wrap or overflow.
+  const categoryText = "📢 " + category + " 📢";
+  const categoryMaxWidth = 950;
+  let catFontSize = 24;
+  const catMinFontSize = 14;
+  while(catFontSize > catMinFontSize){
+    ctx.font = `900 ${catFontSize}px "Noto Sans Tamil"`;
+    if(ctx.measureText(categoryText).width <= categoryMaxWidth) break;
+    catFontSize -= 1;
+  }
   ctx.fillStyle = "#dc2626";
-  ctx.font = `900 44px "Noto Sans Tamil"`;
+  ctx.font = `900 ${catFontSize}px "Noto Sans Tamil"`;
   ctx.textAlign = 'center';
-  ctx.fillText("📢 அறிவிப்பு 📢", canvas.width/2, y);
-  y += 55;
+  ctx.fillText(categoryText, canvas.width/2, y);
+  y += catFontSize + 18;
 
-  let lines = getWrappedLines(text, canvas.width-160);
-  let lineHeight = settings.fontSize + 10;
-  let boxH = lines.length * lineHeight + 80;
+  const textMaxWidth = canvas.width-160;
+  let lines = getWrappedLines(text, textMaxWidth);
+  let lineHeight = Math.round(settings.fontSize * settings.lineSpacing) + 8;
+
+  // Box height is fully content-driven: a small fixed top+bottom padding
+  // plus exactly enough room for the wrapped lines (and paragraph gaps).
+  // No large fixed minimum — an empty/short notice gets a small box,
+  // a long one grows to fit.
+  const boxPadding = 50;
+  let boxH = boxPadding;
+  lines.forEach((ln, i) => {
+    boxH += lineHeight;
+    if(ln.last && i !== lines.length-1) boxH += settings.paraSpacing;
+  });
+  if(lines.length === 0) boxH = boxPadding;
 
   // soft drop shadow under the notice box for a "pinned card" feel
   ctx.fillStyle = "rgba(15,23,42,0.18)";
@@ -470,7 +647,7 @@ function generateImage() {
   ctx.lineWidth = 2;
   ctx.strokeRect(50, y, canvas.width-100, boxH);
 
-  drawTextLines(lines, 70, y+40, lineHeight);
+  drawTextLines(lines, 70, y+32, lineHeight, textMaxWidth);
 
   if(hm.trim()!== ""){
     ctx.font = `700 30px "Noto Sans Tamil"`;
@@ -478,94 +655,146 @@ function generateImage() {
     ctx.fillStyle = "#1e293b";
     ctx.fillText("தலைமை ஆசிரியர்", canvas.width-70, y + boxH + 40);
     ctx.fillStyle = "#2563eb";
-    ctx.fillText(hm, canvas.width-70, y + boxH + 75);
+    ctx.fillText(hm, canvas.width-70, y + boxH + 90);
   }
+
+  ctx.font = `500 20px "Noto Sans Tamil"`;
+  ctx.fillStyle = "#94a3b8";
+  ctx.textAlign = 'center';
+  ctx.fillText("Developed by P.VALLIVEL", canvas.width/2, canvas.height - 40);
 }
 
+// Returns an array of { text, last } objects — one per wrapped line — where
+// `last` marks the final visual line of its paragraph (used for paragraph
+// spacing and to skip justification on a paragraph's last line, matching
+// how word processors handle justified text).
 function getWrappedLines(text, maxWidth){
-  ctx.font = settings.fontSize + "px 'Noto Sans Tamil'";
+  ctx.font = fontString();
   let paragraphs = text.split('\n');
   let allLines = [];
   paragraphs.forEach(para => {
     let words = para.split(' ');
     let line = '';
+    let paraLines = [];
     for(let n = 0; n < words.length; n++) {
       let testLine = line + words[n] + ' ';
       if (ctx.measureText(testLine).width > maxWidth && line!== '') {
-        allLines.push(line.trim());
+        paraLines.push(line.trim());
         line = words[n] + ' ';
       } else {
         line = testLine;
       }
     }
-    if(line.trim()!=='') allLines.push(line.trim());
+    if(line.trim() !== '' || paraLines.length === 0) paraLines.push(line.trim());
+    paraLines.forEach((l, i) => allLines.push({ text: l, last: i === paraLines.length - 1 }));
   });
   return allLines;
 }
 
-// Draws each wrapped line, honoring bold/italic/underline and the [[ ]]
-// highlight markers, at the chosen alignment (left / center / right).
+// Splits a line into { text, highlight, underline } segments based on
+// the "[[ ... ]]" highlight markers and the "(( ... ))" underline markers.
+// Underline (like highlight) is applied ONLY to the exact text the user
+// selected before clicking the button — MS Word style — never to the
+// whole line/notice.
+function parseMarkers(line){
+  const markerRe = /\[\[ | \]\]|\(\( | \)\)/g;
+  let segments = [];
+  let lastIndex = 0;
+  let highlightActive = false;
+  let underlineActive = false;
+  let match;
+  while((match = markerRe.exec(line)) !== null){
+    if(match.index > lastIndex){
+      segments.push({ text: line.substring(lastIndex, match.index), highlight: highlightActive, underline: underlineActive });
+    }
+    const m = match[0];
+    if(m === '[[ ') highlightActive = true;
+    else if(m === ' ]]') highlightActive = false;
+    else if(m === '(( ') underlineActive = true;
+    else if(m === ' ))') underlineActive = false;
+    lastIndex = markerRe.lastIndex;
+  }
+  if(lastIndex < line.length){
+    segments.push({ text: line.substring(lastIndex), highlight: highlightActive, underline: underlineActive });
+  }
+  return segments;
+}
+
+// Draws each wrapped line, honoring bold/italic, the [[ ]] highlight
+// markers, the (( )) underline markers (selection-only, MS Word style),
+// and left / center / right / justify alignment.
 //
-// FIX: previously, highlighted lines were always drawn as if left-aligned
-// (each fragment's x position was computed assuming ctx.textAlign==='left'),
-// but ctx.textAlign was left set to the *actual* alignment. With center or
-// right alignment this made every highlighted fragment re-center/re-right-
-// align around a point that was only correct for left alignment, so
-// highlighted text visibly drifted from where the rest of the paragraph
-// sat. Now the starting x is always computed from the *true* full-line
-// width for the current alignment, and fragments are drawn left-to-right
-// from that point with ctx.textAlign explicitly set to 'left' — the
-// highlight box and glyphs land exactly where a plain (non-highlighted)
-// line at the same alignment would.
-function drawTextLines(lines, x, y, lineHeight){
-  ctx.font = (settings.italic?'italic ':'') + (settings.bold?'bold ':'') + settings.fontSize + "px 'Noto Sans Tamil'";
+// Marked lines and single-word lines fall back to left alignment when
+// justify is active (matching Word's behaviour: the last line of a
+// justified paragraph is left-aligned, and there's nothing to stretch on a
+// single-word line).
+function drawTextLines(lines, x, y, lineHeight, maxWidth){
+  ctx.font = fontString();
   const rightEdgeX = canvas.width - x;
+  let curY = y;
 
-  lines.forEach((line,i) => {
-    const baselineY = y + i*lineHeight;
+  lines.forEach((lineObj, i) => {
+    const line = lineObj.text;
+    const baselineY = curY;
+    const hasMarker = line.includes('[[') || line.includes('((');
+    const justifyActive = settings.align === 'justify' && !lineObj.last && !hasMarker;
 
-    if(line.includes('[[')){
-      let parts = line.split(/\[\[ |\]\]/);
-      let fullText = parts.join('');
-      let totalWidth = ctx.measureText(fullText).width;
+    if(hasMarker){
+      const segments = parseMarkers(line);
+      const fullText = segments.map(s => s.text).join('');
+      const totalWidth = ctx.measureText(fullText).width;
+      const alignForMarker = settings.align === 'justify' ? 'left' : settings.align;
 
       let startX;
-      if(settings.align === 'center') startX = canvas.width/2 - totalWidth/2;
-      else if(settings.align === 'left') startX = x;
+      if(alignForMarker === 'center') startX = canvas.width/2 - totalWidth/2;
+      else if(alignForMarker === 'left') startX = x;
       else startX = rightEdgeX - totalWidth;
 
       ctx.textAlign = 'left';
       let curX = startX;
 
-      parts.forEach((p,j) => {
-        if(p === '') return;
-        const w = ctx.measureText(p).width;
-        if(j%2===1){
+      segments.forEach(seg => {
+        if(seg.text === '') return;
+        const w = ctx.measureText(seg.text).width;
+        if(seg.highlight){
           ctx.fillStyle="#fde047";
           ctx.fillRect(curX-6, baselineY-settings.fontSize, w+12, settings.fontSize+10);
         }
         ctx.fillStyle="#000";
-        ctx.fillText(p, curX, baselineY);
+        ctx.fillText(seg.text, curX, baselineY);
+        if(seg.underline && seg.text.trim() !== ""){
+          ctx.strokeStyle="#000"; ctx.lineWidth=2;
+          ctx.beginPath(); ctx.moveTo(curX, baselineY+5); ctx.lineTo(curX+w, baselineY+5); ctx.stroke();
+        }
         curX += w;
       });
-
-      if(settings.underline && fullText.trim() !== ""){
-        ctx.strokeStyle="#000"; ctx.lineWidth=2;
-        ctx.beginPath(); ctx.moveTo(startX, baselineY+5); ctx.lineTo(startX+totalWidth, baselineY+5); ctx.stroke();
+    } else if(justifyActive){
+      const words = line.split(' ').filter(w => w.length > 0);
+      ctx.fillStyle = "#000";
+      if(words.length > 1){
+        const widths = words.map(w => ctx.measureText(w).width);
+        const wordsWidth = widths.reduce((a,b) => a+b, 0);
+        const gapW = (maxWidth - wordsWidth) / (words.length - 1);
+        ctx.textAlign = 'left';
+        let curX = x;
+        words.forEach((w, wi) => {
+          ctx.fillText(w, curX, baselineY);
+          curX += widths[wi] + gapW;
+        });
+      } else {
+        ctx.textAlign = 'left';
+        ctx.fillText(line, x, baselineY);
       }
     } else {
-      ctx.textAlign = settings.align;
-      const cx = settings.align==='center' ? canvas.width/2 : settings.align==='left' ? x : rightEdgeX;
+      const effAlign = settings.align === 'justify' ? 'left' : settings.align;
+      ctx.textAlign = effAlign;
+      const cx = effAlign==='center' ? canvas.width/2 : effAlign==='left' ? x : rightEdgeX;
       ctx.fillStyle="#000";
       ctx.fillText(line, cx, baselineY);
-
-      if(settings.underline && line.trim()!== ""){
-        let textWidth = ctx.measureText(line).width;
-        let x1 = settings.align==='center'? cx - textWidth/2 : settings.align==='left'? cx : cx - textWidth;
-        ctx.strokeStyle="#000"; ctx.lineWidth=2;
-        ctx.beginPath(); ctx.moveTo(x1, baselineY+5); ctx.lineTo(x1+textWidth, baselineY+5); ctx.stroke();
-      }
     }
+
+    curY += lineHeight;
+    if(lineObj.last && i !== lines.length-1) curY += settings.paraSpacing;
   });
 }
 
@@ -795,27 +1024,89 @@ function drawBorder(b){
   }
 }
 
+// Robust download: canvas.toBlob + an object URL is more reliable across
+// browsers than a raw base64 data: URI on an <a download>. As a guaranteed
+// fallback (some embedded/sandboxed viewers block programmatic downloads
+// outright), the image is also opened in a new tab so the user can always
+// save it manually via long-press / right-click, even if the automatic
+// download silently does nothing.
 function downloadImage() {
-  const link = document.createElement('a');
-  link.download = 'school-notice-' + Date.now() + '.png';
-  link.href = canvas.toDataURL('image/png');
-  link.click();
+  let autoDownloadTried = false;
+  try {
+    canvas.toBlob(function(blob){
+      if(blob){
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.download = 'school-notice-' + Date.now() + '.png';
+        link.href = url;
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        setTimeout(()=>URL.revokeObjectURL(url), 4000);
+      }
+    }, 'image/png');
+    autoDownloadTried = true;
+  } catch(err){
+    autoDownloadTried = false;
+  }
+
+  // Always provide the manual-save fallback too, since we can't detect
+  // whether the automatic download above actually succeeded.
+  try {
+    const dataUrl = canvas.toDataURL('image/png');
+    const win = window.open();
+    if(win){
+      win.document.write(
+        '<title>School Notice - Save Image</title>' +
+        '<body style="margin:0;background:#111;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:100vh;font-family:sans-serif;">' +
+        '<p style="color:#fff;margin:12px;">Long-press (mobile) or right-click (desktop) the image below and choose "Save image as..."</p>' +
+        '<img src="'+dataUrl+'" style="max-width:95%;height:auto;border:4px solid #fff;border-radius:6px;"/>' +
+        '</body>'
+      );
+    } else if(!autoDownloadTried){
+      alert('Please allow pop-ups for this page, then tap Download again — or take a screenshot of the notice.');
+    }
+  } catch(err){
+    if(!autoDownloadTried){
+      alert('Sorry, the download could not be created. Please try again.');
+    }
+  }
 }
 
+// Text/name fields and the textarea: save a history step on every input
+// event so typing (and deleting) undoes one character/edit at a time.
 document.getElementById('textInput').addEventListener('input', () => {
-  saveHistory();
   generateImage();
+  saveHistory();
+});
+['schoolName','hmName'].forEach(id=>{
+  document.getElementById(id).addEventListener('input', () => {
+    generateImage();
+    saveHistory();
+  });
 });
 
-['schoolName','hmName','bgTheme','borderStyle','gap','boxColor'].forEach(id=>{
-  document.getElementById(id).addEventListener('input', generateImage);
+// Selects and date: one discrete choice = one history step.
+['bgTheme','borderStyle','noticeCategory'].forEach(id=>{
+  document.getElementById(id).addEventListener('change', () => {
+    generateImage();
+    saveHistory();
+  });
 });
-document.getElementById('noticeDate').addEventListener('change', generateImage);
+document.getElementById('noticeDate').addEventListener('change', () => {
+  generateImage();
+  saveHistory();
+});
 
 // initialize the center-align button as active on load, matching settings.align
 document.getElementById('btnAlignCenter').classList.add('active');
 
-window.onload = generateImage;
+window.onload = function(){
+  generateImage();
+  history = [getState()];
+  historyIndex = 0;
+  updateHistoryButtons();
+};
 </script>
 </body>
 </html>
